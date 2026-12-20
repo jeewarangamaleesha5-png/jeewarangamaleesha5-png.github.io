@@ -838,10 +838,146 @@ header.floating .navbar {
   #practical-select button { justify-content:center; text-align:center }
 }
 
+
+/* Brief MJ startup animation. Without JavaScript the portfolio is visible immediately. */
+#power-intro { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  #power-intro.energize {
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:grid;
+    place-content:center;
+    justify-items:center;
+    background:radial-gradient(ellipse at center,#092846 0%,#040f20 38%,#01050e 83%);
+    animation:power-reveal 1.65s ease-in-out both;
+    cursor:pointer;
+  }
+  #power-intro::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    opacity:.42;
+    background-image:radial-gradient(#b3e5ff 1px,transparent 1px),
+                     radial-gradient(#6397c6 1px,transparent 1px);
+    background-position:6px 17px,31px 48px;
+    background-size:119px 143px,173px 107px;
+    mask-image:radial-gradient(ellipse,transparent 8%,#000 74%);
+  }
+  .power-mark { width:min(96vw,850px); overflow:visible }
+  .power-wire { fill:none; stroke:#2d87af; stroke-width:1.3; opacity:.5 }
+  .power-trace {
+    stroke:#88f5ff;
+    fill:none;
+    stroke-width:2.4;
+    stroke-linejoin:round;
+    stroke-linecap:round;
+    stroke-dasharray:1;
+    filter:drop-shadow(0 0 5px #2fb7ff);
+    animation:power-trace .62s cubic-bezier(.42,0,.33,1) both;
+  }
+  .power-monogram {
+    transform-origin:400px 112px;
+    animation:power-on .58s .24s cubic-bezier(.22,.86,.36,1) both;
+  }
+  .power-ring {
+    transform-origin:400px 112px;
+    fill:none;
+    stroke:#63dbff;
+    stroke-width:1.5;
+    animation:power-ring .9s .4s ease-out both;
+  }
+  .power-name {
+    color:white;
+    font:700 clamp(19px,3vw,29px)/1.2 Arial,sans-serif;
+    letter-spacing:-.025em;
+    animation:power-label .46s .43s both;
+  }
+  .power-role {
+    margin-top:11px;
+    color:#87e8ff;
+    font:600 clamp(10px,1.6vw,13px) var(--mono);
+    text-transform:uppercase;
+    letter-spacing:.17em;
+    animation:power-label .4s .57s both;
+  }
+  @keyframes power-trace {
+    from { stroke-dashoffset:1 }
+    to { stroke-dashoffset:0 }
+  }
+  @keyframes power-on {
+    0% { opacity:0; transform:scale(.82) }
+    58% { opacity:1; transform:scale(1.055); filter:drop-shadow(0 0 22px #4adeff) }
+    100% { opacity:1; transform:scale(1); filter:drop-shadow(0 0 8px #39cfff66) }
+  }
+  @keyframes power-ring {
+    from { opacity:.8; transform:scale(.65) }
+    to { opacity:0; transform:scale(1.6) }
+  }
+  @keyframes power-label {
+    from { opacity:0; transform:translateY(9px) }
+    to { opacity:1; transform:none }
+  }
+  @keyframes power-reveal {
+    0%,73% { opacity:1 }
+    100% { opacity:0; visibility:hidden }
+  }
+}
+
 </style>
 </head>
 
 <body id="home">
+<div id="power-intro" aria-hidden="true">
+  <svg class="power-mark" viewBox="0 0 800 224" aria-hidden="true">
+    <defs>
+      <path id="feed-line" pathLength="1" d="M5 112H98L120 90H175L197 112H230L244 94L260 139L278 66L296 112H310"/>
+    </defs>
+    <use href="#feed-line" class="power-wire"/>
+    <use href="#feed-line" class="power-wire" transform="translate(800 0) scale(-1 1)"/>
+    <use href="#feed-line" class="power-trace"/>
+    <use href="#feed-line" class="power-trace" transform="translate(800 0) scale(-1 1)"/>
+    <circle class="power-ring" cx="400" cy="112" r="88"/>
+    <g class="power-monogram">
+      <g transform="translate(321 62) scale(2.5)">
+        <path fill="#f1faff" d="M0 35 11 5h8l3 14L34 5h8L31 35h-9l5-13-9 10-3-12-6 15z"/>
+        <path fill="#46dbff" d="M46 5H63L55 27Q52 36 43 36H34L37 28H43Q46 28 47 25L51 13H43Z"/>
+      </g>
+    </g>
+  </svg>
+  <span class="power-name">Maleesha Jeewaranga</span>
+  <span class="power-role">Electrical Engineering</span>
+</div>
+<script>
+(() => {
+  const splash = document.getElementById('power-intro');
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const skip = location.hash || navigation?.type === 'back_forward' ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (skip) {
+    splash.remove();
+    return;
+  }
+  function finishIntro() {
+    splash.remove();
+    document.removeEventListener('keydown', finishIntro);
+    window.removeEventListener('wheel', finishIntro);
+    window.removeEventListener('pagehide', finishIntro);
+    window.removeEventListener('hashchange', finishIntro);
+    clearTimeout(fallback);
+  }
+  const fallback = setTimeout(finishIntro, 1900);
+  splash.addEventListener('animationend', event => {
+    if (event.animationName === 'power-reveal') finishIntro();
+  });
+  splash.addEventListener('pointerdown', finishIntro, {once:true});
+  document.addEventListener('keydown', finishIntro);
+  window.addEventListener('wheel', finishIntro, {passive:true});
+  window.addEventListener('pagehide', finishIntro);
+  window.addEventListener('hashchange', finishIntro);
+  splash.classList.add('energize');
+})();
+</script>
   <div class="night-sky" aria-hidden="true">
     <i class="meteor"></i><i class="meteor second"></i>
     <i class="sparkle" style="left:89.2%;top:2.7%;--diameter:2.6px;--delay:-2.1s;--time:6.4s"></i>
