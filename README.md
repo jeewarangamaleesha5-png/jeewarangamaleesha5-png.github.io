@@ -1,2 +1,8 @@
-# jeewarangamaleesha5-png.github.io
-Root site - forwards to the engineering portfolio
+# maleesha.site
+
+Root site for Maleesha Jeewaranga. It forwards visitors to the portfolio.
+
+- Portfolio: `/maleesha-portfolio/`
+- Malex Automation Studio: `/malex-automation-studio/`
+
+Copyright © 2026 Maleesha Jeewaranga Mihisara De Silva. All rights reserved.
