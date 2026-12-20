@@ -772,6 +772,72 @@ header.floating .navbar {
   .lab-results .pill { padding:0 14px }
 }
 
+
+/* Hands-on project simulator */
+#practical-work { margin-bottom:46px }
+#practical-heading { margin:14px 0 }
+.bench-note { max-width:74ch; margin-bottom:24px }
+#practical-select { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:18px }
+#practical-select button,#bench-actions button,#bench-mode button,#bench-reset {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  font-size:14px; font-weight:600; border:1px solid #5b97be69;
+  min-height:44px; padding:10px 18px; border-radius:24px;
+  color:#e7f6ff; background:#102843a1;
+}
+#practical-select button { justify-content:flex-start; border-radius:12px; min-height:52px }
+#practical-select button span { color:#82adc8; font:13px var(--mono) }
+#practical-work button[aria-pressed=true],#practical-work button:hover:not(:disabled) {
+  border-color:#6acde9; background:#124364bc; color:#97edff;
+}
+#practical-work button:disabled { opacity:.44; cursor:not-allowed }
+.bench { display:grid; grid-template-columns:46% 54%; border-radius:22px; overflow:hidden; border:1px solid #376180; background:linear-gradient(115deg,#0b233ce8,#06101fee) }
+.bench-copy { padding:clamp(24px,3.2vw,46px); align-self:center }
+.bench-copy h3 { margin:14px 0; font-size:clamp(26px,2.6vw,37px); letter-spacing:-.045em; line-height:1.12 }
+#bench-mode,#bench-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:18px }
+#bench-mode button { min-height:40px; font-size:13px }
+#bench-actions button:first-child { background:#285e59; border-color:#59c7a5 }
+#bench-actions button[data-action=stop] { border-color:#964858; background:#502434 }
+#bench-hint { font-size:14px; margin-top:14px; color:#aad8eb; line-height:1.5 }
+#bench-face { display:grid; align-content:center; padding:24px 6%; background:radial-gradient(#70a9d224 1px, transparent 1.4px) 0 0 / 20px 20px, #020d1c80 }
+.bench-panel-heading,#bench-outputs { display:flex; justify-content:space-between; align-items:center; gap:8px }
+.bench-panel-heading span { color:#86ddff; font:600 12px var(--mono); letter-spacing:.13em; text-transform:uppercase }
+#bench-reset { font-size:13px; min-height:38px; padding:6px 14px }
+.bench-picture { height:225px; display:grid; place-items:center }
+#bench-motor { width:min(100%,440px); max-height:220px }
+#bench-traffic { padding:11px; border:2px solid #477393; background:#03101c; border-radius:22px; display:grid; gap:10px }
+#bench-traffic i,#bench-board b { border-radius:50%; width:46px; height:46px; background:#182c3f; border:2px solid #355274; color:#7487a6 }
+#bench-traffic i.on,#bench-board b.on { background:var(--bulb); color:#051627; box-shadow:0 0 26px var(--bulb); border-color:#ffffff69 }
+#bench-tank { position:relative; height:166px; width:62%; border:3px solid #91c8e7; border-radius:16px; overflow:hidden; display:grid; place-items:center; background:#12253e }
+#bench-liquid { position:absolute; inset:auto 0 0; background:linear-gradient(#3fdbffb0,#1357bdc9); border-top:3px solid #8feaff }
+#bench-level { position:relative; font:600 25px var(--mono); text-shadow:1px 2px 5px #000 }
+.water-mark { position:absolute; left:0; right:0; padding-left:7px; font:11px var(--mono); border-bottom:1px dashed #b4f2ff }
+.water-mark.high { bottom:80% }
+.water-mark.low { bottom:20% }
+#bench-board { padding:22px; border-radius:14px; background:#101f36; border:2px solid #416486 }
+#bench-board div { display:flex; justify-content:space-around; gap:22px }
+#bench-board b { display:grid; place-items:center; font-family:var(--mono) }
+.breakers { margin-top:22px }
+.breakers i { display:block; width:40px; height:60px; background:#adbdcd; border-radius:4px; padding:6px 4px }
+.breakers i::after { content:''; display:block; width:100%; height:22px; border-radius:3px; background:#17334d; border-bottom:4px solid #22c590 }
+#bench-board.tripped i::after { transform:translateY(24px); border-color:#ff6856 }
+#bench-message { color:#d8f5ff; text-align:center; font-weight:bold; font-size:20px; margin:0 0 18px }
+#bench-outputs { flex-wrap:wrap; justify-content:center }
+#bench-outputs span { border-radius:7px; padding:7px 10px; font:13px var(--mono); background:#0b1e34; color:#b7cee1; border:1px solid #354a63 }
+#bench-outputs span.lit { color:#83ffe1; background:#073531; border-color:#28a587 }
+@media(max-width:830px) {
+  .bench { grid-template-columns:1fr }
+  #practical-select { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  #practical-select button { padding:9px; font-size:13px; gap:6px; text-align:left }
+  .bench-copy { width:100%; padding:22px }
+  .bench-picture { height:194px }
+  #bench-face { padding:20px 14px }
+  #bench-actions button { padding:10px 14px }
+}
+@media(max-width:390px) {
+  #practical-select button span { display:none }
+  #practical-select button { justify-content:center; text-align:center }
+}
+
 </style>
 </head>
 
@@ -997,6 +1063,74 @@ header.floating .navbar {
     <p class="caption">Illustrative models · motion slowed for viewing</p>
   </section>
   <section id="projects" class="section" aria-labelledby="projects-title">
+    
+    <section id="practical-work" aria-labelledby="practical-heading">
+      <div class="micro">Practical training</div>
+      <h2 id="practical-heading">Hands-on projects</h2>
+      <p class="bench-note">I built these circuits and programmed the PLC projects during training. The interactive examples below illustrate the logic, not my original wiring or PLC code.</p>
+      <div id="practical-select" role="group" aria-label="Choose a practical project">
+        <button type="button" data-practical="star" aria-pressed="true"><span>01</span>Star–Delta</button>
+        <button type="button" data-practical="reverse" aria-pressed="false"><span>02</span>Forward / Reverse</button>
+        <button type="button" data-practical="dol" aria-pressed="false"><span>03</span>DOL starter</button>
+        <button type="button" data-practical="traffic" aria-pressed="false"><span>04</span>Traffic light</button>
+        <button type="button" data-practical="tank" aria-pressed="false"><span>05</span>Water tank</button>
+        <button type="button" data-practical="panel" aria-pressed="false"><span>06</span>Protection panel</button>
+      </div>
+      <div class="bench">
+        <div class="bench-copy">
+          <div class="micro" id="practical-discipline"></div>
+          <h3 id="practical-title"></h3>
+          <p id="practical-description"></p>
+          <div id="bench-mode" role="group" aria-label="Control mode">
+            <button data-mode="manual" aria-pressed="true">Manual</button>
+            <button data-mode="timer" aria-pressed="false">Timer</button>
+          </div>
+          <div id="bench-actions"></div>
+          <p id="bench-hint"></p>
+        </div>
+        <div id="bench-face">
+          <div class="bench-panel-heading"><span>Simulation</span><button id="bench-reset" type="button">↺ Reset</button></div>
+          <div class="bench-picture">
+            <svg id="bench-motor" aria-hidden="true" viewBox="0 0 380 190">
+              <defs>
+                <linearGradient id="stator-shell" x2="0" y2="1"><stop stop-color="#10416b"/><stop offset=".47" stop-color="#226890"/><stop offset="1" stop-color="#0e243e"/></linearGradient>
+                <linearGradient id="motor-axle" x2="0" y2="1"><stop stop-color="#d6efff"/><stop offset="1" stop-color="#45719c"/></linearGradient>
+              </defs>
+              <g stroke="#6baaca" stroke-width="1.6">
+                <path d="M77 151h181v12H77zM95 145v9m139-9v9" fill="#163753"/>
+                <rect x="70" y="46" width="175" height="99" rx="24" fill="url(#stator-shell)"/>
+                <rect x="110" y="24" width="60" height="22" rx="3" fill="#12385b"/>
+                <path d="M103 23h74M90 59h136M86 71h140M85 83h139M85 95h139M85 107h139M86 119h140M90 131h136"/>
+                <circle cx="230" cy="95" r="61" fill="#0c243e"/>
+                <circle cx="230" cy="95" r="54" fill="#051321"/>
+              </g>
+              <g transform="translate(230 95)">
+                <g id="bench-rotor" stroke="#4fa2ca" stroke-linecap="round" stroke-width="6">
+                  <path d="M0 -21V-46" transform="rotate(0)"/><path d="M0 -21V-46" transform="rotate(30)"/><path d="M0 -21V-46" transform="rotate(60)"/><path d="M0 -21V-46" transform="rotate(90)"/><path d="M0 -21V-46" transform="rotate(120)"/><path d="M0 -21V-46" transform="rotate(150)"/><path d="M0 -21V-46" transform="rotate(180)"/><path d="M0 -21V-46" transform="rotate(210)"/><path d="M0 -21V-46" transform="rotate(240)"/><path d="M0 -21V-46" transform="rotate(270)"/><path d="M0 -21V-46" transform="rotate(300)"/><path d="M0 -21V-46" transform="rotate(330)"/>
+                  <path d="M0 -21V-46" stroke="#ffb063"/>
+                </g>
+                <circle r="18" fill="url(#motor-axle)"/>
+                <circle r="9" fill="#1c3858"/>
+              </g>
+              <path d="M132 80l-9 16h10l-5 15 17-22h-11l6-9z" fill="#cdf5ff"/>
+            </svg>
+            <div id="bench-traffic" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+            <div id="bench-tank" hidden aria-hidden="true">
+              <div id="bench-liquid"></div>
+              <div class="water-mark high">80%</div><div class="water-mark low">20%</div>
+              <strong id="bench-level"></strong>
+            </div>
+            <div id="bench-board" hidden aria-hidden="true">
+              <div><b>R</b><b>Y</b><b>B</b></div>
+              <div class="breakers"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div id="bench-message" role="status"></div>
+          <div id="bench-outputs"></div>
+        </div>
+      </div>
+      <p class="caption">Illustrative sequences and timing only · not wiring or commissioning instructions</p>
+    </section>
     <article class="academic">
       <div>
         <span class="micro">Academic project</span>
@@ -1953,6 +2087,246 @@ schedule();
     runDemo();
   }).observe(unit);
   document.addEventListener('visibilitychange',runDemo);
+})();
+
+
+// Interactive illustrations of practical training, not machine controls.
+(() => {
+  const records = [["star", "Star\u2013Delta", "Star\u2013delta starter", "I built both manual and timer-controlled star\u2013delta starting circuits.", "Motor control"], ["reverse", "Forward / Reverse", "Forward & reverse", "I built forward and reverse motor control circuits with manual and timer-based switching.", "Motor control"], ["dol", "DOL starter", "Direct-on-line starter", "I built a direct-on-line motor starter. Try the start, stop and simulated overload controls.", "Motor control"], ["traffic", "Traffic light", "PLC traffic light", "I programmed a traffic light sequence using a PLC. Watch the output lamps change as the sequence runs.", "PLC programming"], ["tank", "Water tank", "PLC water tank control", "I programmed a PLC for water tank control. This example fills the tank below the low sensor and stops at the high sensor.", "PLC programming"], ["panel", "Protection panel", "Three-phase protection", "I worked on three-phase protection panel boards. This example shows a trip indication when a supply phase is lost.", "Panel boards"]];
+  const root = document.querySelector('#practical-work');
+  const get = selector => root.querySelector(selector);
+  const all = selector => Array.from(root.querySelectorAll(selector));
+  const actions = get('#bench-actions');
+  const message = get('#bench-message');
+  const outputs = get('#bench-outputs');
+  const hint = get('#bench-hint');
+  const rotor = get('#bench-rotor');
+  const lamps = all('#bench-traffic i');
+  const phases = all('#bench-board b');
+  let key = 'star';
+  let timer = false;
+  let state = 'idle';
+  let elapsed = 0;
+  let level = 15;
+  let pump = false;
+  let angle = 0;
+  let lastState = '';
+  let lastTime = 0;
+  let running = false;
+  let active = false;
+  let animationId = 0;
+  const limitedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons = {
+    star: [['start','Start'],['delta','Change to Δ'],['stop','Stop']],
+    reverse: [['forward','Forward'],['backward','Reverse'],['stop','Stop']],
+    dol: [['start','Start'],['overload','Overload'],['stop','Stop']],
+    traffic: [['start','Run cycle'],['stop','Stop']],
+    tank: [['start','Run PLC'],['stop','Stop']],
+    panel: [['loss','Lose phase Y'],['restore','Restore Y']]
+  };
+  function setState(next) {
+    state = next;
+    elapsed = 0;
+  }
+  function showLamps(nodes, colors, lit) {
+    nodes.forEach((element,i) => {
+      element.classList.toggle('on',lit[i]);
+      element.style.setProperty('--bulb',colors[i]);
+    });
+  }
+  function render() {
+    const identity = [key,timer,state,pump].join(':');
+    if (key==='tank') {
+      get('#bench-liquid').style.height = level+'%';
+      get('#bench-level').textContent = Math.round(level)+'%';
+    }
+    if (identity===lastState) return;
+    lastState = identity;
+    const idle = state==='idle';
+    const gap = state==='dead' || state==='toForward' || state==='toReverse';
+    const enabled = {
+      start:idle,
+      stop:!idle && state!=='trip',
+      delta:state==='star',
+      forward:idle || state==='backward',
+      backward:idle || state==='forward',
+      overload:state==='run',
+      loss:state==='healthy',
+      restore:state==='fault'
+    };
+    all('[data-action]').forEach(button => {
+      button.disabled = !enabled[button.dataset.action];
+    });
+    let outputsNow = {};
+    let label = idle ? 'Stopped' : 'Running';
+    if (key==='star') {
+      if (state==='star') label = 'Star · Y';
+      if (state==='delta') label = 'Delta · Δ';
+      if (gap) label = 'Changing over';
+      outputsNow = {Main:!idle,Star:state==='star',Delta:state==='delta'};
+      hint.textContent = timer ? 'Example: 4 seconds in star, then a short break before delta.' : 'Start in star, then select Change to Δ.';
+    } else if (key==='reverse') {
+      if (state==='forward') label = 'Forward ↻';
+      if (state==='backward') label = 'Reverse ↺';
+      if (gap) label = 'Stopping before reversal';
+      outputsNow = {Forward:state==='forward',Reverse:state==='backward'};
+      hint.textContent = timer ? 'Example: alternate direction every 4 seconds with a stop between runs.' : 'Changing direction opens both contactors first.';
+    } else if (key==='dol') {
+      if (state==='trip') label = 'Overload tripped';
+      outputsNow = {Contactor:state==='run',Trip:state==='trip'};
+      hint.textContent = state==='trip' ? 'Reset clears the simulated trip without restarting the motor.' : 'Start the motor, then try Overload.';
+    } else if (key==='traffic') {
+      const names = ['Red','Amber','Green'];
+      const lit = names.map(name => name===state);
+      showLamps(lamps,['#ff555d','#ffcb50','#39de91'],lit);
+      label = idle ? 'Cycle stopped' : state;
+      outputsNow = {Red:lit[0],Amber:lit[1],Green:lit[2]};
+      hint.textContent = 'Demo cycle: red 4 s, green 4 s, amber 2 s.';
+    } else if (key==='tank') {
+      label = idle ? 'PLC stopped' : pump ? 'Filling' : 'Water in use';
+      outputsNow = {Pump:pump,'Outlet':!idle && !pump};
+      hint.textContent = 'Demo thresholds: start filling at 20%, stop at 80%.';
+    } else {
+      const healthy = state==='healthy';
+      showLamps(phases,['#ff757b','#ffd75f','#71b9ff'],[true,state!=='fault',true]);
+      get('#bench-board').classList.toggle('tripped',!healthy);
+      label = healthy ? 'All phases present' : state==='fault' ? 'Phase loss · tripped' : 'Supply restored · reset required';
+      outputsNow = {Supply:healthy,Trip:!healthy};
+      hint.textContent = 'Example fault: lose phase Y, restore it, then reset the simulated panel.';
+      get('#bench-reset').disabled = state==='fault';
+    }
+    message.textContent = label;
+    outputs.replaceChildren();
+    for (const [name,on] of Object.entries(outputsNow)) {
+      const indicator = document.createElement('span');
+      indicator.classList.toggle('lit',on);
+      indicator.textContent = name + (on ? ' · ON' : ' · OFF');
+      outputs.append(indicator);
+    }
+  }
+  function scheduleBench() {
+    if (!animationId && active && running && !document.hidden) {
+      animationId = requestAnimationFrame(advance);
+    }
+  }
+  function advance(now) {
+    animationId = 0;
+    if (!active || !running || document.hidden) return;
+    const dt = Math.min(.1, Math.max(0,(now-lastTime)/1000));
+    lastTime = now;
+    elapsed += dt;
+    if (key==='star') {
+      if (timer && state==='star' && elapsed>=4) setState('dead');
+      if (state==='dead' && elapsed>=.65) setState('delta');
+    } else if (key==='reverse') {
+      if (timer && state==='forward' && elapsed>=4) setState('toReverse');
+      if (timer && state==='backward' && elapsed>=4) setState('toForward');
+      if (elapsed>=1 && state==='toReverse') setState('backward');
+      if (elapsed>=1 && state==='toForward') setState('forward');
+    } else if (key==='traffic') {
+      if (state==='Red' && elapsed>=4) setState('Green');
+      if (state==='Green' && elapsed>=4) setState('Amber');
+      if (state==='Amber' && elapsed>=2) setState('Red');
+    } else if (key==='tank') {
+      level += dt*(pump ? 13 : -10);
+      if (level>=80) {
+        level = 80;
+        pump = false;
+      } else if (level<=20 && !pump) {
+        level = 20;
+        pump = true;
+      }
+    }
+    const speed = {star:105,delta:245,forward:195,backward:-195,run:220}[state];
+    if (speed && key!=='tank' && !limitedMotion.matches && !document.body.classList.contains('motion-off')) {
+      angle = (angle + speed*dt)%360;
+      rotor.setAttribute('transform',`rotate(${angle})`);
+    }
+    render();
+    scheduleBench();
+  }
+  function operate(action) {
+    if (action==='stop') {
+      setState('idle');
+      pump = false;
+    } else if (action==='start') {
+      setState(key==='star' ? 'star' : key==='traffic' ? 'Red' : 'run');
+      if (key==='tank') pump = level<=20;
+    } else if (action==='delta') {
+      setState('dead');
+    } else if (action==='forward') {
+      setState(state==='backward' ? 'toForward' : 'forward');
+    } else if (action==='backward') {
+      setState(state==='forward' ? 'toReverse' : 'backward');
+    } else if (action==='overload') {
+      setState('trip');
+    } else if (action==='loss') {
+      setState('fault');
+    } else if (action==='restore') {
+      setState('restored');
+    }
+    running = key!=='panel' && state!=='idle' && state!=='trip';
+    lastTime = performance.now();
+    render();
+    scheduleBench();
+  }
+  function setup() {
+    running = false;
+    lastState = '';
+    angle = 0;
+    level = 15;
+    pump = false;
+    setState(key==='panel' ? 'healthy' : 'idle');
+    rotor.setAttribute('transform','rotate(0)');
+    get('#bench-reset').disabled = false;
+    const record = records.find(row => row[0]===key);
+    get('#practical-title').textContent = record[2];
+    get('#practical-description').textContent = record[3];
+    get('#practical-discipline').textContent = record[4];
+    const isMotor = ['star','reverse','dol'].includes(key);
+    get('#bench-mode').hidden = key!=='star' && key!=='reverse';
+    get('#bench-motor').toggleAttribute('hidden',!isMotor);
+    get('#bench-traffic').hidden = key!=='traffic';
+    get('#bench-board').hidden = key!=='panel';
+    get('#bench-tank').hidden = key!=='tank';
+    all('[data-practical]').forEach(item => {
+      item.setAttribute('aria-pressed',String(item.dataset.practical===key));
+    });
+    all('[data-mode]').forEach(item => {
+      item.setAttribute('aria-pressed',String(item.dataset.mode===(timer?'timer':'manual')));
+    });
+    actions.replaceChildren();
+    for (const [action,name] of buttons[key]) {
+      if (timer && (action==='delta' || action==='backward')) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = timer && action==='forward' ? 'Start cycle' : name;
+      button.dataset.action = action;
+      button.onclick = () => operate(action);
+      actions.append(button);
+    }
+    render();
+  }
+  all('[data-practical]').forEach(button => {
+    button.onclick = () => {
+      key = button.dataset.practical;
+      timer = false;
+      setup();
+    };
+  });
+  all('[data-mode]').forEach(button => {
+    button.onclick = () => {
+      timer = button.dataset.mode==='timer';
+      setup();
+    };
+  });
+  get('#bench-reset').onclick = setup;
+  new IntersectionObserver(entries => {
+    active = entries[0].isIntersecting;
+    scheduleBench();
+  }).observe(get('.bench'));
+  document.addEventListener('visibilitychange',scheduleBench);
+  setup();
 })();
 
 </script>
