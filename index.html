@@ -1591,6 +1591,17 @@ footer .contact-options .pill { background-clip:padding-box }
 #photos:not([open]) .hide-label, #photos[open] .view-label { display:none }
 #photos[open] > summary { margin-bottom:30px }
 #photos:not([open]) > :not(summary) { display:none }
+
+#photos .portraits { margin:0 auto; max-width:760px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+#photos-heading { text-align:center; font-size:clamp(24px,3vw,38px) }
+#guitar-set { margin-top:24px }
+#guitar-set > summary { width:fit-content; margin:auto; cursor:pointer; list-style:none; color:#9deaff }
+#guitar-set:not([open]) > :not(summary), #guitar-set:not([open]) > summary span:last-child, #guitar-set[open] > summary span:first-child { display:none }
+#guitar-set h3 { margin:26px 0 10px; font-size:clamp(20px,2vw,28px); line-height:1.35 }
+#guitar-set p { max-width:66ch }
+#guitar-set > a { width:fit-content; margin:16px 0 20px }
+#guitar-set .moment:first-child img { object-position:61% 50% }
+@media(max-width:550px) { #photos .portraits { gap:6px } .portraits .moment span { font-size:11px; padding:7px } }
 </style>
 </head>
 
@@ -2292,51 +2303,57 @@ footer .contact-options .pill { background-clip:padding-box }
       <span class="view-label">View photos</span><span class="hide-label">Hide photos</span>
       <svg class="icon photo-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </summary>
-    <div class="micro">Maleesha Jeewaranga · Photos</div>
-    <h2 id="photos-heading">Beyond the workshop</h2>
-    <p>When I’m away from the workbench, I play acoustic and electric guitar. Here are a few portraits and moments on stage, including the 2026 talent show at the College of Technology, Galle.</p>
-    <div class="moment-grid">
-    <a href="maleesha-jeewaranga-portrait.jpg" class="moment" aria-haspopup="dialog">
+    <h2 id="photos-heading">Portraits</h2>
+    <div class="moment-grid portraits">
+      <a href="maleesha-jeewaranga-portrait.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-portrait.jpg" alt="Maleesha Jeewaranga wearing a black shirt and glasses" loading="lazy" decoding="async" width="1085" height="1450">
       <span>Portrait</span>
     </a>
-    <a href="maleesha-jeewaranga-workwear.jpg" class="moment" aria-haspopup="dialog">
+<a href="maleesha-jeewaranga-workwear.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-workwear.jpg" alt="Maleesha Jeewaranga in blue work overalls" loading="lazy" decoding="async" width="239" height="426">
       <span>Workshop attire</span>
     </a>
-    <a href="maleesha-jeewaranga-outdoors.jpg" class="moment" aria-haspopup="dialog">
+<a href="maleesha-jeewaranga-outdoors.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-outdoors.jpg" alt="Maleesha Jeewaranga outdoors beside a stone wall" loading="lazy" decoding="async" width="706" height="1600">
       <span>Outdoors</span>
     </a>
-    <a href="maleesha-jeewaranga-live.jpg" class="moment" aria-haspopup="dialog">
+    </div>
+    <details id="guitar-set">
+      <summary class="pill"><span>View guitar photos</span><span>Hide guitar photos</span></summary>
+      <h3>Maleesha Jeewaranga · Former Lead &amp; Rhythm Guitarist, Cocktail SL</h3>
+      <p>I play acoustic and electric guitar. These photos include the 2026 talent show at the College of Technology, Galle.</p>
+      <a class="pill" href="https://www.facebook.com/share/r/1ZHYKGiFYT/" target="_blank" rel="noopener noreferrer">Watch on Facebook ↗</a>
+      <div class="moment-grid">
+        <a href="maleesha-jeewaranga-live.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-live.jpg" alt="Maleesha Jeewaranga playing electric guitar on an outdoor stage" loading="lazy" decoding="async" width="1280" height="853">
       <span>Live on stage</span>
     </a>
-    <a href="maleesha-jeewaranga-talent.jpg" class="moment" aria-haspopup="dialog">
+<a href="maleesha-jeewaranga-talent.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-talent.jpg" alt="Maleesha Jeewaranga playing acoustic guitar at the 2026 talent show" loading="lazy" decoding="async" width="1066" height="1600">
       <span>Talent show · 2026</span>
     </a>
-    <a href="maleesha-jeewaranga-electric.jpg" class="moment" aria-haspopup="dialog">
+<a href="maleesha-jeewaranga-electric.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-electric.jpg" alt="Maleesha Jeewaranga playing a red electric guitar" loading="lazy" decoding="async" width="1067" height="1600">
       <span>Electric guitar</span>
     </a>
-    <a href="maleesha-jeewaranga-blue.jpg" class="moment" aria-haspopup="dialog">
+<a href="maleesha-jeewaranga-blue.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-blue.jpg" alt="Maleesha Jeewaranga performing under blue stage lights" loading="lazy" decoding="async" width="1066" height="1600">
       <span>Under blue lights</span>
     </a>
-    <a href="maleesha-jeewaranga-nanasa.jpg" class="moment" aria-haspopup="dialog">
+<a href="maleesha-jeewaranga-nanasa.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-nanasa.jpg" alt="Maleesha Jeewaranga with a guitar at the NANASA Media Unit event" loading="lazy" decoding="async" width="1200" height="1600">
       <span>NANASA Media Unit</span>
     </a>
-    <a href="maleesha-jeewaranga-band.jpg" class="moment" aria-haspopup="dialog">
+<a href="maleesha-jeewaranga-band.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-band.jpg" alt="Maleesha Jeewaranga performing with other musicians under green stage lights" loading="lazy" decoding="async" width="1104" height="1600">
       <span>With the band</span>
     </a>
-    <a href="maleesha-jeewaranga-acoustic.jpg" class="moment" aria-haspopup="dialog">
+<a href="maleesha-jeewaranga-acoustic.jpg" class="moment" aria-haspopup="dialog">
       <img src="maleesha-jeewaranga-acoustic.jpg" alt="Maleesha Jeewaranga playing acoustic guitar under amber lights" loading="lazy" decoding="async" width="720" height="1078">
       <span>Acoustic guitar</span>
     </a>
-    </div>
+      </div>
+    </details>
     <dialog id="moment-view" aria-label="Photo viewer">
       <form method="dialog"><button aria-label="Close photo">×</button></form>
       <img alt="">
@@ -3703,7 +3720,12 @@ links.addEventListener('focusout', (event) => {
 <script>
 (() => {
   const viewer = document.querySelector('#moment-view');
-  const links = [...document.querySelectorAll('.moment')];
+  const gallery = document.querySelector('#photos');
+  const music = document.querySelector('#guitar-set');
+  let links = [];
+  gallery.addEventListener('toggle', () => {
+    if (!gallery.open) music.open = false;
+  });
   const image = viewer.querySelector('img');
   const buttons = viewer.querySelectorAll('div button');
   let index = 0;
@@ -3714,10 +3736,11 @@ links.addEventListener('focusout', (event) => {
     image.alt = selected.querySelector('img').alt;
     viewer.querySelector('span').textContent = `${index+1} / ${links.length} · ${selected.textContent.trim()}`;
   }
-  links.forEach((item,n) => item.addEventListener('click',event => {
+  gallery.querySelectorAll('.moment').forEach(item => item.addEventListener('click',event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
     event.preventDefault();
-    show(n);
+    links = Array.from(item.closest('.moment-grid').querySelectorAll('.moment'));
+    show(links.indexOf(item));
     viewer.showModal();
   }));
   buttons[0].onclick = () => show(index-1);
