@@ -1594,11 +1594,11 @@ footer .contact-options .pill { background-clip:padding-box }
 
 #photos .portraits { margin:0 auto; max-width:760px; grid-template-columns:repeat(3,minmax(0,1fr)) }
 #photos-heading { text-align:center; font-size:clamp(24px,3vw,38px) }
-#guitar-set { margin-top:14px }
+#guitar-set { margin-top:9px }
 #guitar-set > summary {
-  width:fit-content; margin:0 auto; cursor:pointer; list-style:none;
+  width:fit-content; margin:0 max(0px,calc((100% - 760px) / 2)) 0 auto; cursor:pointer; list-style:none;
   color:#acc6de; background:#0b1829; border:1px solid #30435a;
-  font-size:12px; font-weight:600; padding:0 12px; min-height:30px; border-radius:16px;
+  font-size:11px; font-weight:600; padding:0 8px; min-height:24px; border-radius:12px;
 }
 #guitar-set > summary:hover { color:#a4efff; border-color:#5cbbda }
 #guitar-set:not([open]) > :not(summary), #guitar-set:not([open]) > summary span:last-child, #guitar-set[open] > summary span:first-child { display:none }
