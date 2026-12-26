@@ -5,6 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2349dcff'/%3E%3Cpath d='M18 2 5 19h9l-1 11 14-18h-9z'/%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Maleesha Jeewaranga, electrical engineering student in Galle, Sri Lanka. Explore my motor control projects, PLC simulations and Automate Lab for Windows." />
+    <meta name="robots" content="max-image-preview:large">
     <meta name="theme-color" content="#060b14" />
     <meta property="og:title" content="Maleesha Jeewaranga | Engineering Portfolio" />
     <meta property="og:description" content="Maleesha Jeewaranga, electrical engineering student in Galle, Sri Lanka. Explore my motor control projects, PLC simulations and Automate Lab for Windows." />
@@ -57,7 +58,11 @@
       "jobTitle": "Electrical Engineering Student",
       "description": "Maleesha Jeewaranga is an electrical engineering student in Galle, Sri Lanka. He created Automate Lab to help students practise PLC programming and circuit simulation.",
       "url": "https://maleesha.site/",
-      "image": "https://maleesha.site/maleesha-jeewaranga.jpg",
+      "image": [
+        "https://maleesha.site/maleesha-jeewaranga.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-portrait.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-outdoors.jpg"
+      ],
       "address": {
         "@type": "PostalAddress",
         "addressCountry": "LK",
@@ -95,6 +100,29 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "ImageGallery",
+      "@id": "https://maleesha.site/#photos",
+      "name": "Maleesha Jeewaranga – Portraits and live performances",
+      "about": {
+        "@id": "https://maleesha.site/#maleesha"
+      },
+      "isPartOf": {
+        "@id": "https://maleesha.site/#profile"
+      },
+      "image": [
+        "https://maleesha.site/maleesha-jeewaranga-portrait.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-workwear.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-outdoors.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-live.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-talent.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-electric.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-blue.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-nanasa.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-band.jpg",
+        "https://maleesha.site/maleesha-jeewaranga-acoustic.jpg"
+      ]
     }
   ]
 }
@@ -1535,6 +1563,24 @@ footer .contact-options .pill { background-clip:padding-box }
   .ink-sign { width:170px; margin:20px 0 0 }
 }
 
+
+#photos h2 { margin:16px 0 }
+#photos>p { max-width:65ch; margin-bottom:24px }
+.moment-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px }
+.moment { display:block; border-radius:16px; overflow:hidden; border:1px solid var(--frame); background:var(--glass); cursor:zoom-in }
+.moment img { width:100%; height:auto; aspect-ratio:3/4; display:block; object-fit:cover; object-position:center 32% }
+.moment:nth-child(3) img { object-position:center 55% }
+.moment:nth-child(4) img { object-position:61% 50% }
+.moment span { display:block; padding:12px 14px; font-size:14px; font-weight:650; color:#cfeafb }
+.moment:hover { border-color:var(--accent) }
+#moment-view { border:1px solid #30506b; border-radius:18px; background:#061322; color:white; padding:0; max-width:95vw; max-height:95dvh }
+#moment-view::backdrop { background:#010611ed }
+#moment-view img { display:block; width:min(85vw,820px); height:75dvh; object-fit:contain }
+#moment-view form { position:absolute; top:10px; right:10px }
+#moment-view div { display:flex; justify-content:space-between; align-items:center; padding:9px; font-size:14px }
+#moment-view button { width:44px; height:44px; font-size:24px; border-radius:50%; background:#0b2034ee; color:#affaff }
+@media(max-width:850px) { .moment-grid { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media(max-width:600px) { .moment-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px } .moment span { padding:10px; font-size:12px } }
 </style>
 </head>
 
@@ -2224,6 +2270,59 @@ footer .contact-options .pill { background-clip:padding-box }
         <p>As group leader of the NANASA Media Unit at the College of Technology, Galle, I led student media activities and coordinated team assignments.</p>
       </div>
     </div>
+  </section>
+
+  <section class="section" id="photos" aria-labelledby="photos-heading">
+    <div class="micro">Maleesha Jeewaranga · Photos</div>
+    <h2 id="photos-heading">Beyond the workshop</h2>
+    <p>When I’m away from the workbench, I play acoustic and electric guitar. Here are a few portraits and moments on stage, including the 2026 talent show at the College of Technology, Galle.</p>
+    <div class="moment-grid">
+    <a href="maleesha-jeewaranga-portrait.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-portrait.jpg" alt="Maleesha Jeewaranga wearing a black shirt and glasses" loading="lazy" decoding="async" width="1085" height="1450">
+      <span>Portrait</span>
+    </a>
+    <a href="maleesha-jeewaranga-workwear.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-workwear.jpg" alt="Maleesha Jeewaranga in blue work overalls" loading="lazy" decoding="async" width="239" height="426">
+      <span>Workshop attire</span>
+    </a>
+    <a href="maleesha-jeewaranga-outdoors.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-outdoors.jpg" alt="Maleesha Jeewaranga outdoors beside a stone wall" loading="lazy" decoding="async" width="706" height="1600">
+      <span>Outdoors</span>
+    </a>
+    <a href="maleesha-jeewaranga-live.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-live.jpg" alt="Maleesha Jeewaranga playing electric guitar on an outdoor stage" loading="lazy" decoding="async" width="1280" height="853">
+      <span>Live on stage</span>
+    </a>
+    <a href="maleesha-jeewaranga-talent.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-talent.jpg" alt="Maleesha Jeewaranga playing acoustic guitar at the 2026 talent show" loading="lazy" decoding="async" width="1066" height="1600">
+      <span>Talent show · 2026</span>
+    </a>
+    <a href="maleesha-jeewaranga-electric.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-electric.jpg" alt="Maleesha Jeewaranga playing a red electric guitar" loading="lazy" decoding="async" width="1067" height="1600">
+      <span>Electric guitar</span>
+    </a>
+    <a href="maleesha-jeewaranga-blue.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-blue.jpg" alt="Maleesha Jeewaranga performing under blue stage lights" loading="lazy" decoding="async" width="1066" height="1600">
+      <span>Under blue lights</span>
+    </a>
+    <a href="maleesha-jeewaranga-nanasa.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-nanasa.jpg" alt="Maleesha Jeewaranga with a guitar at the NANASA Media Unit event" loading="lazy" decoding="async" width="1200" height="1600">
+      <span>NANASA Media Unit</span>
+    </a>
+    <a href="maleesha-jeewaranga-band.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-band.jpg" alt="Maleesha Jeewaranga performing with other musicians under green stage lights" loading="lazy" decoding="async" width="1104" height="1600">
+      <span>With the band</span>
+    </a>
+    <a href="maleesha-jeewaranga-acoustic.jpg" class="moment" aria-haspopup="dialog">
+      <img src="maleesha-jeewaranga-acoustic.jpg" alt="Maleesha Jeewaranga playing acoustic guitar under amber lights" loading="lazy" decoding="async" width="720" height="1078">
+      <span>Acoustic guitar</span>
+    </a>
+    </div>
+    <dialog id="moment-view" aria-label="Photo viewer">
+      <form method="dialog"><button aria-label="Close photo">×</button></form>
+      <img alt="">
+      <div><button type="button" aria-label="Previous photo">←</button><span aria-live="polite"></span><button type="button" aria-label="Next photo">→</button></div>
+    </dialog>
   </section>
   <section id="certificates" class="section">
     <h2>Certificates &amp; recognition</h2>
@@ -3581,6 +3680,34 @@ links.addEventListener('focusout', (event) => {
   draw();
 })();
 
+</script>
+<script>
+(() => {
+  const viewer = document.querySelector('#moment-view');
+  const links = [...document.querySelectorAll('.moment')];
+  const image = viewer.querySelector('img');
+  const buttons = viewer.querySelectorAll('div button');
+  let index = 0;
+  function show(n) {
+    index = (n + links.length) % links.length;
+    const selected = links[index];
+    image.src = selected.href;
+    image.alt = selected.querySelector('img').alt;
+    viewer.querySelector('span').textContent = `${index+1} / ${links.length} · ${selected.textContent.trim()}`;
+  }
+  links.forEach((item,n) => item.addEventListener('click',event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
+    event.preventDefault();
+    show(n);
+    viewer.showModal();
+  }));
+  buttons[0].onclick = () => show(index-1);
+  buttons[1].onclick = () => show(index+1);
+  viewer.onkeydown = event => {
+    if (event.key === 'ArrowLeft') show(index-1);
+    if (event.key === 'ArrowRight') show(index+1);
+  };
+})();
 </script>
 </body>
 </html>

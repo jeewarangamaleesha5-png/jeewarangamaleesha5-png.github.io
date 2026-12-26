@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maleesha.site/</loc>
     <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-workwear.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-outdoors.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-live.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-talent.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-electric.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-blue.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-nanasa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-band.jpg</image:loc></image:image>
+    <image:image><image:loc>https://maleesha.site/maleesha-jeewaranga-acoustic.jpg</image:loc></image:image>
   </url>
 </urlset>
