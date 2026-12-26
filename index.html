@@ -1583,9 +1583,9 @@ footer .contact-options .pill { background-clip:padding-box }
 @media(max-width:600px) { .moment-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px } .moment span { padding:10px; font-size:12px } }
 
 #photos { margin:0 0 clamp(34px,4vw,56px); scroll-margin-top:12px }
-#photos > summary { list-style:none; width:fit-content; margin:0 auto; padding:0 20px; min-height:46px; gap:12px; cursor:pointer; color:#9deaff; border-color:#376481; background:#0b2034 }
+#photos > summary { list-style:none; width:fit-content; margin:0 auto; padding:0 13px; min-height:36px; gap:8px; font-size:13px; cursor:pointer; color:#9deaff; border-color:#376481; background:#0b2034 }
 #photos > summary:hover { border-color:#80edff; background:#14354c }
-#photos > summary .icon { width:19px; height:19px }
+#photos > summary .icon { width:16px; height:16px }
 #photos > summary .photo-chevron { width:16px; height:16px }
 #photos[open] .photo-chevron { transform:rotate(180deg) }
 #photos:not([open]) .hide-label, #photos[open] .view-label { display:none }
@@ -1594,8 +1594,13 @@ footer .contact-options .pill { background-clip:padding-box }
 
 #photos .portraits { margin:0 auto; max-width:760px; grid-template-columns:repeat(3,minmax(0,1fr)) }
 #photos-heading { text-align:center; font-size:clamp(24px,3vw,38px) }
-#guitar-set { margin-top:24px }
-#guitar-set > summary { width:fit-content; margin:auto; cursor:pointer; list-style:none; color:#9deaff }
+#guitar-set { margin-top:14px }
+#guitar-set > summary {
+  width:fit-content; margin:0 auto; cursor:pointer; list-style:none;
+  color:#acc6de; background:#0b1829; border:1px solid #30435a;
+  font-size:12px; font-weight:600; padding:0 12px; min-height:30px; border-radius:16px;
+}
+#guitar-set > summary:hover { color:#a4efff; border-color:#5cbbda }
 #guitar-set:not([open]) > :not(summary), #guitar-set:not([open]) > summary span:last-child, #guitar-set[open] > summary span:first-child { display:none }
 #guitar-set h3 { margin:26px 0 10px; font-size:clamp(20px,2vw,28px); line-height:1.35 }
 #guitar-set p { max-width:66ch }
@@ -2319,7 +2324,7 @@ footer .contact-options .pill { background-clip:padding-box }
     </a>
     </div>
     <details id="guitar-set">
-      <summary class="pill"><span>View guitar photos</span><span>Hide guitar photos</span></summary>
+      <summary class="pill"><span>Guitar photos</span><span>Hide guitar photos</span></summary>
       <h3>Maleesha Jeewaranga · Former Lead &amp; Rhythm Guitarist, Cocktail SL</h3>
       <p>I play acoustic and electric guitar. These photos include the 2026 talent show at the College of Technology, Galle.</p>
       <a class="pill" href="https://www.facebook.com/share/r/1ZHYKGiFYT/" target="_blank" rel="noopener noreferrer">Watch on Facebook ↗</a>
