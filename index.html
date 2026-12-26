@@ -1581,6 +1581,16 @@ footer .contact-options .pill { background-clip:padding-box }
 #moment-view button { width:44px; height:44px; font-size:24px; border-radius:50%; background:#0b2034ee; color:#affaff }
 @media(max-width:850px) { .moment-grid { grid-template-columns:repeat(3,minmax(0,1fr)) } }
 @media(max-width:600px) { .moment-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px } .moment span { padding:10px; font-size:12px } }
+
+#photos { margin:0 0 clamp(34px,4vw,56px); scroll-margin-top:12px }
+#photos > summary { list-style:none; width:fit-content; margin:0 auto; padding:0 20px; min-height:46px; gap:12px; cursor:pointer; color:#9deaff; border-color:#376481; background:#0b2034 }
+#photos > summary:hover { border-color:#80edff; background:#14354c }
+#photos > summary .icon { width:19px; height:19px }
+#photos > summary .photo-chevron { width:16px; height:16px }
+#photos[open] .photo-chevron { transform:rotate(180deg) }
+#photos:not([open]) .hide-label, #photos[open] .view-label { display:none }
+#photos[open] > summary { margin-bottom:30px }
+#photos:not([open]) > :not(summary) { display:none }
 </style>
 </head>
 
@@ -2272,7 +2282,16 @@ footer .contact-options .pill { background-clip:padding-box }
     </div>
   </section>
 
-  <section class="section" id="photos" aria-labelledby="photos-heading">
+  <details id="photos">
+    <summary class="pill">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="3"/>
+        <circle cx="9" cy="10" r="1.5"/>
+        <path d="m4 18 5-5 3 3 4-5 5 6"/>
+      </svg>
+      <span class="view-label">View photos</span><span class="hide-label">Hide photos</span>
+      <svg class="icon photo-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
     <div class="micro">Maleesha Jeewaranga · Photos</div>
     <h2 id="photos-heading">Beyond the workshop</h2>
     <p>When I’m away from the workbench, I play acoustic and electric guitar. Here are a few portraits and moments on stage, including the 2026 talent show at the College of Technology, Galle.</p>
@@ -2323,7 +2342,7 @@ footer .contact-options .pill { background-clip:padding-box }
       <img alt="">
       <div><button type="button" aria-label="Previous photo">←</button><span aria-live="polite"></span><button type="button" aria-label="Next photo">→</button></div>
     </dialog>
-  </section>
+  </details>
   <section id="certificates" class="section">
     <h2>Certificates &amp; recognition</h2>
     <div class="credentials"><article class="credential">
